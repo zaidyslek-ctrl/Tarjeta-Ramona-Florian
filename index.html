@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Presentación Digital - Lic. Ramona Florian</title>
+    <!-- Tailwind CSS para estilos rápidos y modernos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts para una tipografía elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para íconos realistas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Alpine.js para interactividad ligera (modal) -->
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .icon-shadow {
+            box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.1);
+        }
+        .interactive-element {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .interactive-element:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 25px 0 rgba(0, 0, 0, 0.15);
+        }
+        /* Color personalizado solicitado #753818 */
+        .bg-custom { background-color: #753818; }
+        .text-custom { color: #753818; }
+        .border-custom { border-color: #753818; }
+        .hover-bg-custom:hover { background-color: #5a2b12; }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        .icon-animate {
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        body.modal-open {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-stone-50 to-stone-200">
+
+    <div class="w-full min-h-screen flex items-center justify-center md:p-4">
+        <!-- El contenedor principal de la tarjeta -->
+        <div x-data="appData()" x-init="init()" x-watch="qrModal || servicesModal || scheduleModal || installModal, value => { document.body.classList.toggle('modal-open', value) }" class="w-full h-screen overflow-y-auto md:h-auto md:max-w-sm bg-white md:shadow-2xl md:rounded-3xl md:overflow-hidden fade-in">
+
+            <!-- Sección del Banner Superior -->
+            <div class="relative h-44 bg-cover bg-center" style="background-image: url('https://i.postimg.cc/pL7jP3m5/Portada_Siloe.png');">
+                <div class="absolute inset-0 bg-black bg-opacity-10"></div>
+            </div>
+
+            <!-- Sección de Foto de Perfil -->
+            <div class="flex justify-center -mt-20 z-10 relative">
+                <div class="relative">
+                    <img class="w-32 h-32 rounded-full border-4 border-white object-cover shadow-lg" src="https://i.postimg.cc/R0qsNrCV/Ramona_Florian.webp" alt="Lic. Ramona Florian" onerror="this.onerror=null;this.src='https://placehold.co/128x128/753818/FFFFFF?text=RF';">
+                    <div class="absolute bottom-1 right-1 bg-custom rounded-full w-8 h-8 flex items-center justify-center border-2 border-white shadow-md">
+                        <i class="fa-solid fa-check text-white text-xs"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Información -->
+            <div class="text-center px-6 pt-4 pb-2">
+                <h2 class="text-2xl font-bold text-gray-800">Lic. Ramona Florian</h2>
+                <!-- Especialidad actualizada según solicitud -->
+                <p class="text-stone-500 font-medium">Terapias Corporales & Rehabilitación</p>
+                <div class="w-12 h-1 bg-custom mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Sección de Iconos Interactivos -->
+            <div class="px-6 pt-6 pb-4">
+                <div class="grid grid-cols-3 gap-y-6 gap-x-5 items-center justify-center">
+                    <!-- Llamar -->
+                    <a href="tel:+18098644747" class="flex flex-col items-center text-center group interactive-element icon-animate" style="animation-delay: 0.1s;">
+                        <div class="w-16 h-16 rounded-2xl bg-custom text-white flex items-center justify-center icon-shadow"><i class="fa-solid fa-phone text-2xl"></i></div>
+                        <p class="text-[11px] uppercase tracking-wider font-semibold text-stone-600 mt-2">Llamar</p>
+                    </a>
+                    <!-- Horario -->
+                    <div @click="scheduleModal = true" class="cursor-pointer flex flex-col items-center text-center group interactive-element icon-animate" style="animation-delay: 0.2s;">
+                        <div class="w-16 h-16 rounded-2xl bg-custom text-white flex items-center justify-center icon-shadow"><i class="fa-solid fa-clock text-2xl"></i></div>
+                        <p class="text-[11px] uppercase tracking-wider font-semibold text-stone-600 mt-2">Horario</p>
+                    </div>
+                    <!-- Servicios -->
+                    <div @click="servicesModal = true" class="cursor-pointer flex flex-col items-center text-center group interactive-element icon-animate" style="animation-delay: 0.3s;">
+                        <div class="w-16 h-16 rounded-2xl bg-custom text-white flex items-center justify-center icon-shadow"><i class="fa-solid fa-spa text-2xl"></i></div>
+                        <p class="text-[11px] uppercase tracking-wider font-semibold text-stone-600 mt-2">Servicios</p>
+                    </div>
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/share/1DDzcfETjE/" target="_blank" class="flex flex-col items-center text-center group interactive-element icon-animate" style="animation-delay: 0.4s;">
+                        <div class="w-16 h-16 rounded-2xl bg-custom text-white flex items-center justify-center icon-shadow"><i class="fa-brands fa-facebook-f text-2xl"></i></div>
+                        <p class="text-[11px] uppercase tracking-wider font-semibold text-stone-600 mt-2">Facebook</p>
+                    </a>
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/18098644747?text=Hola%20Lic.%20Ramona%2C%20quisiera%20más%20información." target="_blank" class="flex flex-col items-center text-center group interactive-element icon-animate" style="animation-delay: 0.5s;">
+                        <div class="w-16 h-16 rounded-2xl bg-custom text-white flex items-center justify-center icon-shadow"><i class="fa-brands fa-whatsapp text-2xl"></i></div>
+                        <p class="text-[11px] uppercase tracking-wider font-semibold text-stone-600 mt-2">WhatsApp</p>
+                    </a>
+                    <!-- Instalar -->
+                    <div @click="installModal = true" class="cursor-pointer flex flex-col items-center text-center group interactive-element icon-animate" style="animation-delay: 0.6s;">
+                        <div class="w-16 h-16 rounded-2xl bg-custom text-white flex items-center justify-center icon-shadow"><i class="fa-solid fa-mobile-screen text-2xl"></i></div>
+                        <p class="text-[11px] uppercase tracking-wider font-semibold text-stone-600 mt-2">Instalar</p>
+                    </div>
+                </div>
+
+                <!-- Segunda fila centralizada para Instagram y Ubicación -->
+                <div class="flex justify-center gap-x-12 mt-6">
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/spasiloe.rd?igsh=aGg3c2QzOTFiYWZi" target="_blank" class="flex flex-col items-center text-center group interactive-element icon-animate" style="animation-delay: 0.7s;">
+                        <div class="w-16 h-16 rounded-2xl bg-custom text-white flex items-center justify-center icon-shadow"><i class="fa-brands fa-instagram text-2xl"></i></div>
+                        <p class="text-[11px] uppercase tracking-wider font-semibold text-stone-600 mt-2">Instagram</p>
+                    </a>
+                    <!-- Ubicación -->
+                    <a href="https://www.google.com/maps/search/?api=1&query=18.510417,-69.826944" target="_blank" class="flex flex-col items-center text-center group interactive-element icon-animate" style="animation-delay: 0.8s;">
+                        <div class="w-16 h-16 rounded-2xl bg-custom text-white flex items-center justify-center icon-shadow"><i class="fa-solid fa-location-dot text-2xl"></i></div>
+                        <p class="text-[11px] uppercase tracking-wider font-semibold text-stone-600 mt-2">Ubicación</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="px-6 py-6 space-y-4">
+                 <a href="https://spasiloe.youcanbook.me/" target="_blank" class="block w-full bg-custom hover-bg-custom text-white font-bold py-4 px-4 rounded-xl text-center shadow-lg transition-all uppercase tracking-widest text-sm">Agenda tu Cita</a>
+                 
+                 <div class="flex gap-4">
+                    <button onclick="downloadVCard()" class="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold py-3 px-4 rounded-xl text-center flex items-center justify-center gap-2 border border-stone-200"><i class="fa-solid fa-user-plus"></i>Guardar</button>
+                    <button @click="qrModal = true" class="w-1/3 bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold py-3 px-4 rounded-xl text-center flex items-center justify-center border border-stone-200"><i class="fa-solid fa-qrcode"></i></button>
+                </div>
+            </div>
+            
+            <!-- MODALS -->
+
+            <!-- Modal QR -->
+            <div x-show="qrModal" class="fixed inset-0 bg-stone-900 bg-opacity-80 flex items-center justify-center z-50 p-4" x-transition.opacity style="display: none;">
+                <div @click.away="qrModal = false" class="bg-white rounded-3xl shadow-2xl max-w-xs w-full overflow-hidden border-2 border-custom" x-transition.scale>
+                    <div class="bg-custom text-white p-4 text-center">
+                        <h3 class="font-bold">Compartir Contacto</h3>
+                    </div>
+                    <div class="p-6 text-center">
+                        <img id="qrCodeImg" src="" alt="QR Code" class="mx-auto w-48 h-48 bg-stone-50 p-2 rounded-lg">
+                        <p class="text-stone-500 text-xs mt-4">Escanea para ver el perfil de Lic. Ramona Florian</p>
+                        <button @click="qrModal = false" class="mt-6 w-full bg-stone-100 text-stone-800 font-bold py-3 rounded-xl">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Servicios -->
+            <div x-show="servicesModal" class="fixed inset-0 bg-stone-900 bg-opacity-80 flex items-center justify-center z-50 p-4" x-transition.opacity style="display: none;">
+                 <div @click.away="servicesModal = false" class="bg-white rounded-3xl shadow-2xl w-full max-w-sm max-h-[85vh] flex flex-col border-2 border-custom overflow-hidden" x-transition.scale>
+                    <div class="bg-custom text-white p-5 text-center">
+                        <h3 class="text-xl font-bold italic">Nuestros Servicios</h3>
+                    </div>
+                    <div class="p-4 overflow-y-auto space-y-4">
+                        <div class="flex flex-col gap-3 p-4 rounded-2xl bg-stone-50 border border-stone-100">
+                            <div class="w-full h-32 rounded-xl overflow-hidden">
+                                <img src="https://i.postimg.cc/7LbsfvPP/Spa_modelo.webp" alt="Paquete Relajante Antiestrés" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-custom text-lg">Paquete Relajante Antiestrés</h4>
+                                <p class="text-xs text-stone-600 leading-relaxed mt-1">Libera la tensión, reduce el estrés acumulado y devuelve el equilibrio a tu cuerpo con una terapia corporal que promueve la relajación profunda y el bienestar integral.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-3 p-4 rounded-2xl bg-stone-50 border border-stone-100">
+                            <div class="w-full h-32 rounded-xl overflow-hidden">
+                                <img src="https://i.postimg.cc/8kqmbJp8/Masaje.webp" alt="Paquete de Drenaje Linfático" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-custom text-lg">Paquete de Drenaje Linfático</h4>
+                                <p class="text-xs text-stone-600 leading-relaxed mt-1">Favorece la eliminación de líquidos retenidos, reduce la inflamación y mejora la circulación con una terapia suave que aporta ligereza, alivio y bienestar corporal.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4"><button @click="servicesModal = false" class="w-full bg-custom text-white font-bold py-3 rounded-xl uppercase tracking-widest text-sm">Cerrar</button></div>
+                </div>
+            </div>
+
+            <!-- Modal Horario -->
+            <div x-show="scheduleModal" class="fixed inset-0 bg-stone-900 bg-opacity-80 flex items-center justify-center z-50 p-4" x-transition.opacity style="display: none;">
+                <div @click.away="scheduleModal = false" class="bg-white rounded-3xl shadow-2xl w-full max-w-xs border-2 border-custom overflow-hidden" x-transition.scale>
+                    <div class="bg-custom text-white p-5 text-center"><h3 class="font-bold text-lg"><i class="fa-solid fa-clock mr-2"></i>Horario</h3></div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between border-b pb-2"><span class="text-stone-500">Lun - Vie</span><span class="font-bold text-custom">9:00 - 18:00</span></div>
+                        <div class="flex justify-between border-b pb-2"><span class="text-stone-500">Sábados</span><span class="font-bold text-custom">9:00 - 13:00</span></div>
+                        <div class="flex justify-between"><span class="text-stone-500">Domingos</span><span class="text-red-400 font-bold">Cerrado</span></div>
+                        <button @click="scheduleModal = false" class="mt-4 w-full bg-stone-100 text-stone-800 font-bold py-3 rounded-xl">Entendido</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Instalar -->
+            <div x-show="installModal" class="fixed inset-0 bg-stone-900 bg-opacity-80 flex items-center justify-center z-50 p-4" x-transition.opacity style="display: none;">
+                <div @click.away="installModal = false" class="bg-white rounded-3xl shadow-2xl w-full max-w-xs border-2 border-custom overflow-hidden" x-transition.scale>
+                    <div class="bg-custom text-white p-5 text-center font-bold">Instalar en el Móvil</div>
+                    <div class="p-6 space-y-4 text-xs text-stone-600">
+                        <div class="p-3 bg-stone-50 rounded-xl border border-stone-100">
+                            <p class="font-bold text-stone-800 mb-1"><i class="fa-brands fa-apple mr-2"></i>iOS:</p>
+                            Compartir > Agregar a inicio.
+                        </div>
+                        <div class="p-3 bg-stone-50 rounded-xl border border-stone-100">
+                            <p class="font-bold text-stone-800 mb-1"><i class="fa-brands fa-android mr-2"></i>Android:</p>
+                            Menú (⋮) > Instalar aplicación.
+                        </div>
+                        <button @click="installModal = false" class="w-full bg-custom text-white font-bold py-3 rounded-xl mt-2">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function appData() {
+            return {
+                qrModal: false,
+                servicesModal: false,
+                scheduleModal: false,
+                installModal: false,
+
+                init() {
+                }
+            }
+        }
+
+        function downloadVCard() {
+            const vCard = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Florian;Ramona;Lic.;;',
+                'FN:Lic. Ramona Florian',
+                'TITLE:Terapias Corporales & Rehabilitación',
+                'TEL;TYPE=CELL:+18098644747',
+                'END:VCARD'
+            ].join('\n');
+            const blob = new Blob([vCard], { type: 'text/vcard' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'LicRamonaFlorian.vcf';
+            link.click();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const qrImg = document.getElementById('qrCodeImg');
+            if(qrImg) {
+                const url = "https://spasiloe.youcanbook.me/";
+                qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}&color=753818`;
+            }
+        });
+    </script>
+</body>
+</html>
